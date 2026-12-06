@@ -1,0 +1,44 @@
+BLUP3TS live drop-in v4 (h20261119g)
+Date: 19 Nov 2026, America/Halifax
+
+This zip unpacks straight into the /blup3ts/ folder on https://www.mnk3ylabs.com/blup3ts/.
+Files sit at the zip root, relative to /blup3ts/. Nothing in this pack was deployed. Upload is yours.
+
+Built from the v3 tree plus the approved Home change: the NFT picker sits above Play, and Play stays off until a P3t is picked on that Home visit. The v1 zip, the v1 backup zip, the v2 zip, and the v3 zip were left untouched.
+
+Home (pick first)
+- The Home layout and look stay the same, except the NFT picker strip (carousel, Active badge, arrows / swipe, locked BABI3S slot) now sits directly above the Play button, under the logo, BETA and intro.
+- Live NFT card size is kept. On an iPhone 390 x 844, Play stays on screen without scrolling. Discord, How, Looks and the rest can scroll below Play.
+- The "Made by Azgog (@azgog)" credit stays under the P3t cards (between the strip and Play).
+- On a desk window the NFT grid is full width above Play, not a right-only column.
+- Play starts dimmed and not clickable, labelled "Pick a P3t to play", with the hint "Pick your P3t first" above it. Nothing is marked Active until a P3t is tapped on that Home visit.
+- After a tap, that P3t is marked Active, Play turns on, and Play starts the game with that P3t.
+- Returning to Home resets the pick, so a P3t must be tapped again. Arrow buttons only scroll until a card is tapped. The locked BABI3S slot cannot be picked.
+- goGame itself is gated, including carousel Enter. A tap on a P3t in My NFTs (from the game's NFTs view) counts as a pick, then starts the game. There is no Duo button on Home; Duo is entered from inside the game after Play, so it already has a pick.
+- Wallet: if the wallet is not connected, starter P3ts still show alongside the existing "Your pets / Connect a wallet" card, so a starter can be picked. If a wallet is connected and no NFTs are found, the existing "No pets found" card and "Try a starter pet" button stay, so the player is never stuck. The hint in that state is "Connect a wallet or try a starter P3t first".
+
+Locks and go-live config (unchanged from v3)
+- Fresh play starts locked again. Things open through the existing rules (pet level, care, paid face flow, trait / collection gates, date gates). No new unlock tables were added.
+- Preview test pets are not added to the playable list.
+- Project cases follow CASE_UNLOCK_LEVEL (Level 3) on a pet from that collection: MNK3YLabs Drip for MNK3YS, ZMB3YS Toxic for ZMB3YS. Classic stays free.
+- Jam instruments stay on INSTRUMENT_LEVELS (Bass 2 through Didgeridoo 11). Locked instruments are not used as a fallback look.
+- Long Jam stays on LONG_JAM_LEVEL (Level 6). The chooser shows the lock until then.
+- Paid faces stay locked until the existing wallet unlock (BLUTEST in test play). Christmas Morning stays locked until FACE_FREE_FROM (Dec 1). Winner faces stay winner-only. FACE_SOL_FEE stays off. PAID_FACE_REAL_UNLOCKS_ENABLED stays false.
+- Store $BLUNANA charms stay unbought until a connected wallet purchase. STORE_REAL_BUYS_ENABLED stays false. Trait charms stay free on a pet that has the matching trait.
+- Duo band jam needs two open instruments, so it unlocks at Level 3 (Bass and Guitar). Until then the button stays visible in Duo and shows a clear lock. Quick Jam without Duo still works at Level 1.
+- TEST_PLAY on, default play token BLUTEST, with the BLUTEST / $BLUNANA switch.
+- Feeds: Nibble 200, Snack 500, Meal 2000, Feast 5000. SOL fee tag on Snack, Meal and Feast only. No real SOL is charged.
+- Collections: MNK3YS and ZMB3YS only. BABI3S stays a locked coming-soon line.
+- Live base kept: <base href="/blup3ts/">, RPC and API paths, wordmark, NFT size, discord.js, real $BLUNANA mint, reserve wallets.
+
+Cache
+- Script and stylesheet tags, including home_pick.css, are bumped to ?v=h20261119g.
+
+Local test (19 Nov 2026, America/Halifax)
+- The packed zip was unzipped fresh and served locally at /blup3ts/ (test server only stubbed /api/*, not included in this zip).
+- Pick-first: on iPhone Pretend, iPhone Wallet, and a desk window, Play stayed off until a P3t was tapped, then Play started the game with that P3t. Returning to Home reset the pick.
+- Fresh storage, Level 1: no preview test pets, MNK3YLabs Drip locked, instruments locked, paid faces locked, Christmas Morning locked until Dec 1, Long Jam locked, Duo band jam shows the Level 3 lock and will not start.
+- Two Feasts in Pretend raised the starter to Level 3: Bass and Guitar opened, Duo band jam unlocked and could start and end. Long Jam stayed locked until Level 6.
+- Duo Portrait: the pet frame mid matches the screen mid.
+- Same-origin 404s: none. App JavaScript errors: none.
+- This pack was not deployed.
