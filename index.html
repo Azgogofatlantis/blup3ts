@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/blup3ts/">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://cdn.discordapp.com https://img-cdn.magiceden.dev https://firebasestorage.googleapis.com https://na-assets.pinit.io https://we-assets.pinit.io https://gateway.pinit.io https://gateway.irys.xyz https://*.datasprite-cdn.com https://arweave.net https://*.arweave.net https://ipfs.io https://nftstorage.link https://*.ipfs.nftstorage.link https://cdn.helius-rpc.com; media-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05070d">
+<title>BLUP3TS · MNK3YLabs</title>
+<meta name="description" content="Play BLUP3TS: a pet game for MNK3YS and ZMB3YS. Feed your pet pretend $BLUNANA bananas, jam to 8-bit music and check its GraveMarket traits. Free to play with pretend $BLUNANA. Every $BLUNANA spent goes back into the project. BABI3S coming soon.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MNK3YLabs">
+<meta property="og:title" content="BLUP3TS · MNK3YLabs">
+<meta property="og:description" content="Feed your MNK3Y pretend $BLUNANA bananas, jam to 8-bit music and check its traits. Beta. Free to play with pretend $BLUNANA. Every $BLUNANA spent goes back into the project.">
+<meta property="og:url" content="https://www.mnk3ylabs.com/blup3ts/">
+<meta property="og:image" content="https://www.mnk3ylabs.com/blup3ts/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BLUP3TS: MNK3Y #1579 on an Apple Watch screen">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@azgog">
+<meta name="twitter:title" content="BLUP3TS · MNK3YLabs">
+<meta name="twitter:description" content="Feed your MNK3Y pretend $BLUNANA bananas, jam to 8-bit music and check its traits. Free to play.">
+<meta name="twitter:image" content="https://www.mnk3ylabs.com/blup3ts/og.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BLUP3TS">
+<meta name="application-name" content="BLUP3TS">
+<link rel="stylesheet" href="style.css?v=h20261119g">
+<link rel="stylesheet" href="home_pick.css?v=h20261119g"><!-- Home: NFT strip above Play + pick-first gate -->
+<link rel="stylesheet" href="faces_mock.css?v=h20261119g"><!-- FACES (preview only) -->
+<link rel="stylesheet" href="face_unlocks.css?v=h20261119g"><!-- FACE UNLOCKS (preview only) -->
+<link rel="stylesheet" href="lb_rewards.css?v=h20261119g"><!-- LB REWARDS (preview only) -->
+<link rel="stylesheet" href="looks3.css?v=h20261119g"><!-- Home bottom bar: Faces, Charms, Store -->
+<link rel="stylesheet" href="duo_open.css?v=h20261119g"><!-- Duo opening (Watch to Duo) -->
+<link rel="stylesheet" href="extras.css?v=h20261119g"><!-- beats, Fun hub, Songbook, combo, Duo band jam -->
+<link rel="stylesheet" href="traits.css?v=h20261119g"><!-- Trait reactions + charm speech / tap FX -->
+<script>
+(function () {
+  document.documentElement.classList.add('booting');
+  if (window.matchMedia('(min-width: 700px) and (min-height: 600px)').matches) {
+    document.documentElement.classList.add('desk');
+  }
+})();
+</script>
+</head>
+<body>
+<div id="boot" class="boot" role="status" aria-live="polite" aria-label="Loading BLUP3TS">
+  <div class="boot__mark">BLU<span>P3TS</span></div>
+  <div class="boot__bar" aria-hidden="true"><i></i></div>
+  <p class="boot__msg">Loading…</p>
+</div>
+
+<div class="ticker" id="ecoTicker"><div class="tickertrack" id="tickerTrack"></div></div>
+<div class="livenotes" id="liveNotes" aria-live="polite"></div>
+
+<section class="view homeview home-pick on" id="homeView" role="main" aria-label="BLUP3TS home">
+  <button class="spk spkhome" id="spkHome" aria-label="Sound is off. Turn sound on" aria-pressed="false">🔇</button>
+  <div class="bgfx" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="stars"></i></div>
+  <div class="leftcol">
+    <header class="hhead">
+      <h1 class="hword">
+        <img class="hlabs" id="homeLogo" src="/assets/preview2/gorilla-logo.png" alt="MNK3YLabs logo" role="button" tabindex="0" width="64" height="64">
+        <span class="wmark">BLU<b>P3TS</b></span><em class="beta-tag betatap" role="button" tabindex="0" aria-label="Beta: what is coming">BETA</em>
+      </h1>
+      <p class="htag">Feed your pet bananas, jam to 8-bit tunes and watch it grow. Starring MNK3YS and ZMB3YS. BABI3S coming soon.</p>
+    </header>
+    <div class="carwrap">
+      <button class="carnav prev" id="carPrev" aria-label="Previous P3t">‹</button>
+      <div class="carousel" id="carousel" tabindex="-1" role="listbox" aria-label="Pick your P3t"></div>
+      <button class="carnav next" id="carNext" aria-label="Next P3t">›</button>
+      <!-- Credit fix (Nov 1): centred directly under the pet cards -->
+    <a class="wm2 wmlink wmunder" id="homeWm" href="https://x.com/BluP3ts" target="_blank" rel="noopener noreferrer" aria-label="Made by Azgog (@azgog): Connect with BLUP3TS on X">Made by Azgog (@azgog)</a>
+    </div>
+    <div class="homestack">
+      <div class="carstatus" id="carStatus" aria-live="polite"></div>
+      <p class="playhint" id="playHint">Pick your P3t first</p>
+      <button class="playbtn needpick" id="playBtn" disabled aria-disabled="true">Pick a P3t to play</button>
+      <div class="hbtns">
+        <div class="acctpair">
+          <button type="button" class="discordrow out" id="discordBtn"><span class="discordmark" id="discordMark" aria-hidden="true"></span><img id="discordPfp" alt="" width="36" height="36" hidden><span id="discordName">Sign in with Discord</span></button>
+          <button class="hb" id="connectBtn" hidden><svg class="wico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>Connect wallet</button>
+        </div>
+        <div class="moderow">
+          <div class="modeseg" id="modeSeg" role="group" aria-label="Mode" hidden>
+            <button id="modePretend" aria-pressed="true">Pretend</button><button id="modeWallet" aria-pressed="false">Wallet</button>
+          </div>
+          <button type="button" class="toksw" id="tokenSeg" role="switch" aria-checked="false" aria-label="Play token, BLUTEST" hidden><span id="tokenTest">BLUTEST</span><span class="toksw-track" aria-hidden="true"><span class="toksw-thumb"></span></span><span id="tokenBlunana">BLUNANA</span></button>
+        </div>
+        <div class="toolrow">
+          <button class="hb" id="howBtn">❓ How to play</button>
+          <button class="hb" id="ranksBtn" data-open-leaderboard="str" hidden>🏆 Ranks</button>
+          <button class="hb" id="faqBtn">💬 FAQ</button>
+        </div>
+        <button class="hb" id="settingsBtn">⚙️ Settings</button>
+      </div>
+      <p class="modenote" id="modeNote"></p>
+      <button type="button" class="btn b-cyan blutest-claim" id="blutestClaim" hidden><span class="blutest-mark" aria-hidden="true"></span><span class="blutest-label">Get 100,000 BLUTEST</span></button>
+      <p class="blutest-bal" id="blutestBal" hidden></p>
+      <button class="hb boostbtn" id="boostBtn" hidden disabled aria-disabled="true">✨ Burn cNFT for a boost · Coming soon</button>
+      <div class="looks3" id="looks3" role="group" aria-label="Looks">
+        <button class="l3btn" id="facesBtn" type="button"><img src="assets/icons/faces.svg?v=h20261119g" alt=""><b>Faces</b><small>Pick a watch face</small></button>
+        <button class="l3btn" id="charmsBtn" type="button"><img src="assets/icons/charms.svg?v=h20261119g" alt=""><b>Charms</b><small>Hang a charm</small></button>
+        <button class="l3btn" id="storeBtn3" type="button"><img src="assets/icons/store.svg?v=h20261119g" alt=""><b>Store</b><small>Get new items</small></button>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<section class="view nftsview" id="nftsView" aria-label="My NFTs">
+  <div class="nftbar"><button class="homebtn" id="nftsHome">🏠 Home</button><h2 class="nfth">My NFTs</h2></div>
+  <p class="nftnote" id="nftNote"></p>
+  <div class="chips" id="nftChips" role="group" aria-label="Filter by collection"></div>
+  <div class="nftgrid" id="nftGrid"></div>
+  <a class="wm2 wmlink" href="https://x.com/BluP3ts" target="_blank" rel="noopener noreferrer" aria-label="Made by Azgog (@azgog): Connect with BLUP3TS on X">Made by Azgog (@azgog)</a>
+</section>
+
+<div class="htoast" id="hToast" role="status"></div><!-- M13: page level, so wallet messages show on every screen -->
+<div class="sheetbg" id="sheetBg"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheethead"><h2 id="sheetTitle"></h2><button class="sheetx" id="sheetClose" aria-label="Close">✕</button></div>
+  <div class="sheetbody" id="sheetBody"></div>
+</section>
+
+<div class="view gameview" id="gameView">
+
+<div class="gamebar" role="region" aria-label="Game controls"><span class="fullpet" id="fullPet"></span>
+  <div class="volctl" id="volCtl"><button class="volbtn" id="spkWatch" aria-label="Volume muted. Tap to change" aria-expanded="false" aria-controls="volSlider"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9h4l5-4v14l-5-4H4z M16 9l5 6 M21 9l-5 6"/></svg></button><input type="range" class="volslider" id="volSlider" min="0" max="100" step="1" value="0" aria-label="Volume" hidden></div>
+  <div class="viewswitch" id="layoutBtn" role="group" aria-label="View"><button class="homebtn" data-view="watch" aria-pressed="true">⌚ Watch</button><button class="homebtn" data-view="phone" aria-pressed="false">📱 Duo</button></div>
+  <button class="homebtn foldbtn" id="foldPick" aria-label="Duo layout: Auto. Tap to change" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12a8 8 0 1 1-2.6-5.9 M20 4v4.5h-4.5"/></svg><span id="foldTxt">Auto</span></button>
+  <button class="homebtn fsbtn" id="fsBtn" aria-label="Full screen" aria-pressed="false" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="fs-in" d="M4 9V4h5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5"/><path class="fs-out" d="M9 4v5H4 M20 9h-5V4 M15 20v-5h5 M4 15h5v5"/></svg></button>
+</div>
+<header class="hero">
+  <img class="labs" id="heroLogo" src="/assets/preview2/gorilla-logo.png" alt="MNK3YLabs logo: go Home" role="button" tabindex="0" width="56" height="56">
+  <div>
+    <h1><b class="logo">BLU<span>P3TS</span></b> <em class="demo-tag betatap" role="button" tabindex="0" aria-label="Beta: what is coming">BETA</em></h1>
+  </div>
+</header>
+
+<main>
+  <div class="stagewrap" id="stagewrap">
+  <div class="stage" id="stage">
+    <div class="band top"></div><div class="band bottom"></div>
+    <img class="caselogo" id="caseLogo" src="/assets/preview2/gorilla-logo.png" alt="" hidden>
+    <div class="case">
+      <div class="caseglow" aria-hidden="true"></div><div class="casesheen" aria-hidden="true"><i></i></div>
+      <button class="crown" id="crown" aria-label="Digital Crown: next screen"></button>
+      <button class="sidebtn" id="sideBtn" aria-label="Side button: watch Home"></button>
+      <div class="screen" id="screen">
+        <div class="topbar"><span class="ttl" id="ttl">BLUP3TS</span><span class="tright"><span class="netstat" id="netStat" hidden aria-hidden="true"></span><span class="clock" id="clock">10:09</span></span></div>
+        <div class="concept betatap" role="button" tabindex="0" aria-label="Beta: what is coming">BETA</div>
+        <div class="dots" id="dots"></div>
+
+        <!-- LAUNCH -->
+        <section class="page" data-page="launch" id="pg-launch">
+          <div class="glow g-launch"></div>
+          <img class="launchpet" id="launchPet" src="assets/mnk3y_1579.png" alt="">
+          <img class="launchbanana" src="assets/banana.png" alt="">
+          <div class="launchtitle">BLU<span>P3TS</span></div>
+          <div class="cap center">Feed your MNK3Y. Watch it grow.</div>
+          <div class="launchbtns">
+            <button class="btn b-gold" id="startBtn"><img class="ico" src="assets/banana.png" alt="">Start playing</button>
+            <button class="btn b-ghost small" id="walletSoon" hidden>👛 Wallet mode</button>
+          </div>
+        </section>
+
+        <!-- HOME -->
+        <section class="page" data-page="home" id="pg-home">
+          <div class="moodpill" id="moodPill" role="button" tabindex="0" aria-label="Happy: tip" data-al="tip">😊 Happy</div>
+          <div class="glow g-home"></div>
+          <div class="shadow"></div>
+          <div class="petwrap" id="petWrap"><div class="petchomp" id="petChomp"><img class="petimg" id="petImg" src="assets/mnk3y_1579.png" alt="Your pet"></div></div>
+          <div class="verified" id="verified">✔ MNK3YS · sandbox pet</div>
+          <div class="fx" id="fx"></div>
+          <div class="eatlayer" id="eatLayer" aria-hidden="true"></div>
+          <div class="toast" id="toast"></div>
+          <div class="statgrid">
+            <div class="sc" id="tileHunger" role="button" tabindex="0"><div class="sl c-cyan">HUNGER</div><div class="sv"><span id="hFull">80%</span><small> full</small></div><div class="bar"><i class="f-cyan" id="hFullBar"></i></div><span class="srtxt">, tip</span></div>
+            <div class="sc" id="tileStr" role="button" tabindex="0"><div class="sl c-pink">STRENGTH</div><div class="sv" id="hStr">0</div><div class="bar"><i class="f-pink" id="hStrBar"></i></div><span class="srtxt">, open Stats</span></div>
+            <div class="sc" id="tileLvl" role="button" tabindex="0"><div class="sl c-gold">LEVEL</div><div class="sv" id="hLvl">1</div><div class="bar"><i class="f-gold" id="hLvlBar"></i></div><span class="srtxt">, open Stats</span></div>
+          </div>
+          <div class="fullinfo" id="fullInfo" aria-live="polite"></div>
+          <div class="homebtns">
+            <button class="btn b-cyan" id="feedBtn"><img class="ico" src="assets/banana.png" alt="">Feed</button>
+            <button class="btn b-pink" id="jamBtn">🎸 Jam</button>
+          </div>
+        </section>
+
+        <!-- STATS -->
+        <section class="page scroll" data-page="stats" id="pg-stats">
+          <div class="statsbars">
+            <div><div class="row sb"><span><img class="inl" src="assets/banana.png" alt=""> Hunger</span><span class="c-cyan" id="sFull"></span></div><div class="bar big"><i class="f-cyan" id="sFullBar"></i></div></div>
+            <div><div class="row sb"><span>💖 Happy</span><span class="c-pink" id="sJoy"></span></div><div class="bar big"><i class="f-pink" id="sJoyBar"></i></div></div>
+            <div><div class="row sb"><span id="sLvlL">⭐ Level 1</span><span class="c-gold" id="sLvl"></span></div><div class="bar big"><i class="f-gold" id="sLvlBar"></i></div></div>
+          </div>
+          <div class="card rarbox" id="rarityBox"></div>
+          <button type="button" class="adoptlink" id="adoptLink" hidden>🐾 Adopt</button>
+          <div class="card">
+            <div class="cardh">Traits <span class="dim small">GraveMarket</span></div>
+            <div id="traitList"></div>
+            <button class="btn b-tcyan look" id="lookBtn">🎵 Choose look</button>
+            <div class="fine" id="familyNote">Some traits are hidden or swapped to keep BLUP3TS family friendly.</div>
+          </div>
+          <div class="card" id="careCard"></div>
+          <div class="card facts">
+            <div class="row sb"><span class="cap">Bananas eaten</span><span id="sEaten">0</span></div>
+            <div class="row sb"><span class="cap">Hunger</span><span id="sHungry">Hungry in 3h 0m</span></div>
+            <div class="row sb"><span class="cap">Jam sessions</span><span id="sJams">0</span></div>
+          </div>
+        </section>
+
+        <!-- PETS -->
+        <section class="page scroll" data-page="pets" id="pg-pets">
+          <button class="btn b-ghost small nftsrow" id="gameNfts">🖼️ My NFTs · big view</button>
+          <div id="petList"></div>
+        </section>
+
+        <!-- BALANCE -->
+        <section class="page" data-page="balance" id="pg-balance">
+          <div class="balbig"><img id="balCoin" class="balcoin" src="assets/blunana_badge.png" alt="" role="button" tabindex="0"><span id="bal">100,000</span></div>
+          <div class="cap center" id="balCap">Pretend $BLUNANA</div>
+          <button class="btn b-tcyan refill" id="refillBtn">Refill to 100,000</button>
+          <div class="fine center pad" id="balFine">Play money for Pretend mode. Nothing here touches real tokens.</div>
+        </section>
+
+        <!-- OVERLAYS -->
+        <div class="overlay" id="ov-feed">
+          <div id="feedTop"></div>
+          <div class="ovhdr"><button class="close" data-close aria-label="Close">✕</button><span class="baltag"><img class="coin" src="assets/blunana_badge.png" alt=""><span id="feedBal"></span> <span id="feedWord">pretend</span></span></div>
+          <div class="feedscroll" id="feedScroll"><div id="foods"></div>
+          <div class="fine center" id="feedFine">Pretend $BLUNANA · play money · no real tokens</div>
+          <div class="fine center solfee" id="solFeeFine" hidden>A small SOL fee that supports BLUP3TS development. Snack, Meal and Feast only: Nibble has no SOL fee.</div><!-- UI only while SOL_FEE_ENABLED is on, Wallet-mode feeds only. No SOL transfer -->
+          </div>
+        </div>
+
+        <div class="overlay" id="ov-look">
+          <div class="ovhdr"><button class="close" data-close aria-label="Close">✕</button><span class="ovt">Family friendly · free</span></div>
+          <div class="scrollbox" id="lookList"></div>
+        </div>
+
+        <div class="overlay jam" id="ov-jam">
+          <span class="groove" id="jamGroove">🎸 8-bit groove</span>
+          <div class="jamstage">
+            <div class="notes" id="notes"></div>
+            <button class="jampet" id="jamPet" aria-label="Tap along"><img id="jamImg" src="assets/mnk3y_1579.png" alt=""></button>
+          </div>
+          <div class="jamfb">
+            <div class="jampop" id="jamPop" role="status" aria-live="polite" hidden></div>
+            <div class="jamtap" id="jamTap" role="status" aria-live="polite" hidden><span class="jamtap-hand" aria-hidden="true">👆</span> Tap your pet to jam! 🎵</div>
+          </div>
+          <div class="beatbar" id="beatBar" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
+          <div class="eq" id="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="card jammood"><div class="row sb"><span>💖 Mood</span><span class="c-pink">+ boost</span></div><div class="bar big"><i class="f-pink" id="jamJoy"></i></div></div>
+          <div class="fine center" id="jamTxt">Tap your pet along to the beat · 8s left · free</div>
+          <div class="fine center longhint" id="longHint" hidden>Long Jam unlocks at Level 6</div>
+        </div>
+
+        <div class="overlay" id="ov-jamch">
+          <div class="ovhdr"><button class="close" data-close aria-label="Close">✕</button><span class="ovt">Jam · free</span></div>
+          <div class="jamchscroll" id="jamChScroll">
+          <div class="jamch">
+            <button class="btn beatpick" id="jamBeatBtn" type="button" aria-haspopup="dialog">🕹️ Beat: 8-bit Original</button>
+            <div class="jaminst" id="jamInstPick">
+              <div class="jaminsth">Instrument</div>
+              <div class="jaminstgrid" id="jamInstGrid"></div>
+            </div>
+            <button class="btn b-pink" id="jamQuick">🎸 Quick Jam · 8s</button>
+            <button class="btn b-tcyan" id="jamLongBtn">🎶 Long Jam · 16s</button>
+            <div class="jamxrow">
+              <button class="btn jamx" id="jamSongBtn" type="button" aria-haspopup="dialog">📖 Songbook</button>
+              <button class="btn jamx" id="jamDuoBtn" type="button" aria-pressed="false" hidden>👫 Duo band jam</button>
+            </div>
+            <div class="fine center" id="jamChNote"></div>
+          </div>
+          </div>
+        </div>
+
+        <div class="overlay levelup" id="ov-level">
+          <div class="rays"></div>
+          <div class="lvhdr">LEVEL UP</div>
+          <div class="lvbadge" id="lvNum">2</div>
+          <img class="lvpet" id="lvPet" src="assets/mnk3y_1579.png" alt="">
+          <div class="lvtxt" id="lvTxt">MNK3Y got stronger!</div>
+          <div class="lvunlock" id="lvUnlock" hidden></div>
+          <button class="btn b-gold" data-close>Nice!</button>
+        </div>
+
+        <div class="overlay soonov" id="ov-soon">
+          <div class="soonicon">👛</div>
+          <div class="soont">Wallet mode</div>
+          <div class="fine center pad">Go to Home and pick Wallet mode to play with your own MNK3YS and ZMB3YS. Pretend mode needs no wallet.</div>
+          <button class="btn b-cyan" data-close>Got it</button>
+        </div>
+
+        <div class="foldside" aria-hidden="true"><img id="foldPet" src="assets/mnk3y_1579.png" alt=""></div>
+        <div class="foldhinge" aria-hidden="true"><i></i></div>
+      </div>
+    </div>
+    <svg class="casefx" viewBox="0 0 452 660" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="cxMkDrip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8af0ff"/><stop offset=".55" stop-color="#48D8FC"/><stop offset="1" stop-color="#1E6FD9"/></linearGradient>
+        <linearGradient id="cxZbSlime" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4ff7a"/><stop offset=".5" stop-color="#7CFF3A"/><stop offset="1" stop-color="#2e9e0c"/></linearGradient>
+        <linearGradient id="cxBlu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B9F3FF"/><stop offset=".45" stop-color="#48D8FC"/><stop offset="1" stop-color="#1E6FD9"/></linearGradient>
+        <linearGradient id="cxGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1a8"/><stop offset=".5" stop-color="#F2C94C"/><stop offset="1" stop-color="#c8901a"/></linearGradient>
+      </defs>
+      <g class="fx-drip">
+      <g class="fxtop">
+        <g class="tw"><g transform="translate(158,44) rotate(-8) scale(1.05)"><path fill="url(#cxBlu)" stroke="#0B3E7A" stroke-width="1.2" d="M-14,-6 C-8,8 10,10 16,-2 C10,4 -4,2 -10,-8 Z"/><path fill="#0B2E5C" d="M-15,-7 l-3,-2 l2,4 z"/></g></g>
+        <g class="tw"><g transform="translate(294,44) rotate(188) scale(1.05)"><path fill="url(#cxBlu)" stroke="#0B3E7A" stroke-width="1.2" d="M-14,-6 C-8,8 10,10 16,-2 C10,4 -4,2 -10,-8 Z"/><path fill="#0B2E5C" d="M-15,-7 l-3,-2 l2,4 z"/></g></g>
+        <path d="M150,24 H302" stroke="url(#cxGold)" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round" opacity=".9"/>
+        <circle class="tw" cx="122" cy="44" r="3" fill="#F2C94C"/>
+        <circle class="tw" cx="330" cy="44" r="3" fill="#F2C94C"/>
+        <g class="fxacc" aria-hidden="true"><g class="a-f_blunanaville"><g transform="translate(122,44)"><path d="M-5,-2 Q0,6 6,-3 Q1,2 -5,-2 Z" fill="#F2C94C" stroke="#1E6FD9" stroke-width=".8"/></g><g transform="translate(330,44)"><path d="M-5,-2 Q0,6 6,-3 Q1,2 -5,-2 Z" fill="#F2C94C" stroke="#1E6FD9" stroke-width=".8"/></g></g><g class="a-f_glacier"><g transform="translate(122,44)"><path d="M0,-5 V5 M-4.3,-2.5 L4.3,2.5 M-4.3,2.5 L4.3,-2.5" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round"/></g><g transform="translate(330,44)"><path d="M0,-5 V5 M-4.3,-2.5 L4.3,2.5 M-4.3,2.5 L4.3,-2.5" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round"/></g></g><g class="a-f_pirate"><g transform="translate(122,44)"><path d="M0,-5 L1.3,-1.3 L5,0 L1.3,1.3 L0,5 L-1.3,1.3 L-5,0 L-1.3,-1.3 Z" fill="#f5e3b5" stroke="#9c7a3c" stroke-width=".6"/></g><g transform="translate(330,44)"><path d="M0,-5 L1.3,-1.3 L5,0 L1.3,1.3 L0,5 L-1.3,1.3 L-5,0 L-1.3,-1.3 Z" fill="#f5e3b5" stroke="#9c7a3c" stroke-width=".6"/></g></g><g class="a-f_christmas"><g transform="translate(122,44)"><path d="M-1,0 Q-5,-4 -7,0 Q-5,1 -1,0 Z M1,0 Q5,-4 7,0 Q5,1 1,0 Z" fill="#2e9e44"/><circle r="1.8" fill="#d93636"/></g><g transform="translate(330,44)"><path d="M-1,0 Q-5,-4 -7,0 Q-5,1 -1,0 Z M1,0 Q5,-4 7,0 Q5,1 1,0 Z" fill="#2e9e44"/><circle r="1.8" fill="#d93636"/></g></g><g class="a-f_haunted"><g transform="translate(122,44)"><path d="M-3.5,3 V-1 Q-3.5,-5 0,-5 Q3.5,-5 3.5,-1 V3 L2,1.8 L0.6,3 L-0.8,1.8 L-2.2,3 Z" fill="#f4f0ff"/><circle cx="-1.2" cy="-1.5" r=".6" fill="#2d1b4e"/><circle cx="1.2" cy="-1.5" r=".6" fill="#2d1b4e"/></g><g transform="translate(330,44)"><path d="M-3.5,3 V-1 Q-3.5,-5 0,-5 Q3.5,-5 3.5,-1 V3 L2,1.8 L0.6,3 L-0.8,1.8 L-2.2,3 Z" fill="#f4f0ff"/><circle cx="-1.2" cy="-1.5" r=".6" fill="#2d1b4e"/><circle cx="1.2" cy="-1.5" r=".6" fill="#2d1b4e"/></g></g><g class="a-f_neon"><g transform="translate(122,44)"><path d="M1,-5 L-3,1 H0 L-1,5 L3,-1 H0 Z" fill="#48D8FC"/></g><g transform="translate(330,44)"><path d="M1,-5 L-3,1 H0 L-1,5 L3,-1 H0 Z" fill="#48D8FC"/></g></g></g><!-- FACES MOCK v2 accents -->
+      </g>
+      <g class="fxbot">
+        <path fill="url(#cxMkDrip)" d="M110,582 H342 Q348,582 348,588 Q348,594 342,594 H110 Q104,594 104,588 Q104,582 110,582 Z"/>
+        <path class="dr" fill="url(#cxMkDrip)" d="M117.0,590.0 L117.0,607.0 A5.0,5.0 0 0 0 127.0,607.0 L127.0,590.0 Z"/>
+        <ellipse class="sh" fill="rgba(255,255,255,.55)" cx="120.2" cy="606.0" rx="1.4" ry="2.5"/>
+        <path class="dr" fill="url(#cxMkDrip)" d="M142.0,590.0 L142.0,600.0 A4.0,4.0 0 0 0 150.0,600.0 L150.0,590.0 Z"/>
+        <ellipse class="sh" fill="rgba(255,255,255,.55)" cx="144.6" cy="599.2" rx="1.1" ry="2.0"/>
+        <path class="dr" fill="url(#cxMkDrip)" d="M169.5,590.0 L169.5,621.5 A6.5,6.5 0 0 0 182.5,621.5 L182.5,590.0 Z"/>
+        <ellipse class="sh" fill="rgba(255,255,255,.55)" cx="173.7" cy="620.2" rx="1.8" ry="3.2"/>
+        <path class="dr" fill="url(#cxMkDrip)" d="M207.5,590.0 L207.5,605.5 A4.5,4.5 0 0 0 216.5,605.5 L216.5,590.0 Z"/>
+        <ellipse class="sh" fill="rgba(255,255,255,.55)" cx="210.4" cy="604.6" rx="1.3" ry="2.2"/>
+        <path class="dr" fill="url(#cxMkDrip)" d="M238.5,590.0 L238.5,628.5 A7.5,7.5 0 0 0 253.5,628.5 L253.5,590.0 Z"/>
+        <ellipse class="sh" fill="rgba(255,255,255,.55)" cx="243.4" cy="627.0" rx="2.1" ry="3.8"/>
+        <path class="dr" fill="url(#cxMkDrip)" d="M275.5,590.0 L275.5,603.5 A4.5,4.5 0 0 0 284.5,603.5 L284.5,590.0 Z"/>
+        <ellipse class="sh" fill="rgba(255,255,255,.55)" cx="278.4" cy="602.6" rx="1.3" ry="2.2"/>
+        <path class="dr" fill="url(#cxMkDrip)" d="M302.0,590.0 L302.0,616.0 A6.0,6.0 0 0 0 314.0,616.0 L314.0,590.0 Z"/>
+        <ellipse class="sh" fill="rgba(255,255,255,.55)" cx="305.9" cy="614.8" rx="1.7" ry="3.0"/>
+        <path class="dr" fill="url(#cxMkDrip)" d="M329.5,590.0 L329.5,605.5 A4.5,4.5 0 0 0 338.5,605.5 L338.5,590.0 Z"/>
+        <ellipse class="sh" fill="rgba(255,255,255,.55)" cx="332.4" cy="604.6" rx="1.3" ry="2.2"/>
+        <circle class="drop" cx="176" cy="628" r="3.4" fill="url(#cxMkDrip)"/>
+        <circle class="drop d2" cx="246" cy="636" r="3.8" fill="url(#cxMkDrip)"/>
+        <circle class="drop d3" cx="308" cy="622" r="3" fill="url(#cxMkDrip)"/>
+        <!-- GOO MOCK 2 (preview only): more blue MNK3YS goo on the watch face, same colours -->
+        <path class="gx gxd1" fill="url(#cxMkDrip)" d="M155,590 L155,604 A4.0,4.0 0 0 0 163,604 L163,590 Z"/>
+        <circle class="gxdrop gxd1" cx="159.0" cy="615.6" r="3.2" fill="url(#cxMkDrip)"/>
+        <path class="gx gxd2" fill="url(#cxMkDrip)" d="M190,590 L190,610 A5.0,5.0 0 0 0 200,610 L200,590 Z"/>
+        <circle class="gxdrop gxd2" cx="195.0" cy="626.0" r="4.0" fill="url(#cxMkDrip)"/>
+        <path class="gx gxd3" fill="url(#cxMkDrip)" d="M222,590 L222,606 A4.5,4.5 0 0 0 231,606 L231,590 Z"/>
+        <circle class="gxdrop gxd3" cx="226.5" cy="619.2" r="3.6" fill="url(#cxMkDrip)"/>
+        <path class="gx gxd4" fill="url(#cxMkDrip)" d="M259,590 L259,612 A5.0,5.0 0 0 0 269,612 L269,590 Z"/>
+        <circle class="gxdrop gxd4" cx="264.0" cy="629.2" r="4.0" fill="url(#cxMkDrip)"/>
+        <path class="gx gxd5" fill="url(#cxMkDrip)" d="M288,590 L288,602 A4.0,4.0 0 0 0 296,602 L296,590 Z"/>
+        <circle class="gxdrop gxd5" cx="292.0" cy="612.4" r="3.2" fill="url(#cxMkDrip)"/>
+        <g class="fxacc capoflair" aria-hidden="true"><!-- CAPO FLAIR (Nov 3, painted): smooth trait details on the case band/edge only, drawn on top of the drips --><defs><radialGradient id="cfGal" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#ffd6f5"/><stop offset="1" stop-color="#ff7ad9"/></radialGradient><radialGradient id="cfGal2" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#c9f4ff"/><stop offset="1" stop-color="#5fc8f0"/></radialGradient><radialGradient id="cfBead" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff7cf"/><stop offset=".5" stop-color="#ffd24a"/><stop offset="1" stop-color="#9a6a0a"/></radialGradient><radialGradient id="cfRad" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#fbffb0"/><stop offset=".6" stop-color="#e6ff3a"/><stop offset="1" stop-color="#8fb10e"/></radialGradient><linearGradient id="cfHorn" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d8401e"/><stop offset=".6" stop-color="#ff8a3d"/><stop offset="1" stop-color="#ffd23f"/></linearGradient><radialGradient id="cfFl" cx=".5" cy=".75" r=".8"><stop offset="0" stop-color="#f3d9ff"/><stop offset=".4" stop-color="#c77dff"/><stop offset="1" stop-color="#6a1fb0"/></radialGradient></defs><g class="a-capo_galaxy"><g class="ctw"><path d="M126,36 Q127.92,40.08 132,42 Q127.92,43.92 126,48 Q124.08,43.92 120,42 Q124.08,40.08 126,36 Z" fill="url(#cfGal2)" stroke="#2a1260" stroke-width=".8"/><circle cx="125.1" cy="40.8" r="1.08" fill="#ffffff" opacity=".9"/></g><g class="ctw"><path d="M172,29 Q174.88,35.12 181,38 Q174.88,40.88 172,47 Q169.12,40.88 163,38 Q169.12,35.12 172,29 Z" fill="url(#cfGal)" stroke="#2a1260" stroke-width=".8"/><circle cx="170.65" cy="36.2" r="1.6199999999999999" fill="#ffffff" opacity=".9"/></g><g class="ctw"><path d="M200,51 Q201.6,54.4 205,56 Q201.6,57.6 200,61 Q198.4,57.6 195,56 Q198.4,54.4 200,51 Z" fill="url(#cfGal2)" stroke="#2a1260" stroke-width=".8"/><circle cx="199.25" cy="55.0" r="0.8999999999999999" fill="#ffffff" opacity=".9"/></g><g class="ctw"><path d="M258,51 Q259.6,54.4 263,56 Q259.6,57.6 258,61 Q256.4,57.6 253,56 Q256.4,54.4 258,51 Z" fill="url(#cfGal)" stroke="#2a1260" stroke-width=".8"/><circle cx="257.25" cy="55.0" r="0.8999999999999999" fill="#ffffff" opacity=".9"/></g><g class="ctw"><path d="M286,29 Q288.88,35.12 295,38 Q288.88,40.88 286,47 Q283.12,40.88 277,38 Q283.12,35.12 286,29 Z" fill="url(#cfGal2)" stroke="#2a1260" stroke-width=".8"/><circle cx="284.65" cy="36.2" r="1.6199999999999999" fill="#ffffff" opacity=".9"/></g><g class="ctw"><path d="M330,36 Q331.92,40.08 336,42 Q331.92,43.92 330,48 Q328.08,43.92 324,42 Q328.08,40.08 330,36 Z" fill="url(#cfGal)" stroke="#2a1260" stroke-width=".8"/><circle cx="329.1" cy="40.8" r="1.08" fill="#ffffff" opacity=".9"/></g><g class="ctw"><path d="M132,612 Q133.92,616.08 138,618 Q133.92,619.92 132,624 Q130.08,619.92 126,618 Q130.08,616.08 132,612 Z" fill="url(#cfGal2)" stroke="#2a1260" stroke-width=".8"/><circle cx="131.1" cy="616.8" r="1.08" fill="#ffffff" opacity=".9"/></g><g class="ctw"><path d="M192,633 Q194.88,639.12 201,642 Q194.88,644.88 192,651 Q189.12,644.88 183,642 Q189.12,639.12 192,633 Z" fill="url(#cfGal)" stroke="#2a1260" stroke-width=".8"/><circle cx="190.65" cy="640.2" r="1.6199999999999999" fill="#ffffff" opacity=".9"/></g><g class="ctw"><path d="M264,645 Q265.6,648.4 269,650 Q265.6,651.6 264,655 Q262.4,651.6 259,650 Q262.4,648.4 264,645 Z" fill="url(#cfGal2)" stroke="#2a1260" stroke-width=".8"/><circle cx="263.25" cy="649.0" r="0.8999999999999999" fill="#ffffff" opacity=".9"/></g><g class="ctw"><path d="M320,623 Q322.88,629.12 329,632 Q322.88,634.88 320,641 Q317.12,634.88 311,632 Q317.12,629.12 320,623 Z" fill="url(#cfGal)" stroke="#2a1260" stroke-width=".8"/><circle cx="318.65" cy="630.2" r="1.6199999999999999" fill="#ffffff" opacity=".9"/></g></g><g class="a-capo_golden"><circle cx="112" cy="18" r="3.2" fill="url(#cfBead)" stroke="#6e4c08" stroke-width=".6"/><circle cx="128" cy="18" r="3.2" fill="url(#cfBead)" stroke="#6e4c08" stroke-width=".6"/><circle cx="144" cy="18" r="3.2" fill="url(#cfBead)" stroke="#6e4c08" stroke-width=".6"/><circle cx="160" cy="18" r="3.2" fill="url(#cfBead)" stroke="#6e4c08" stroke-width=".6"/><circle cx="176" cy="18" r="3.2" fill="url(#cfBead)" stroke="#6e4c08" stroke-width=".6"/><circle cx="192" cy="18" r="3.2" fill="url(#cfBead)" stroke="#6e4c08" stroke-width=".6"/><circle cx="208" cy="18" r="3.2" fill="url(#cfBead)" stroke="#6e4c08" stroke-width=".6"/><circle cx="224" cy="18" r="3.2" fill="url(#cfBead)" stroke="#6e4c08" stroke-width=".6"/><circle cx="240" cy="18" r="3.2" fill="url(#cfBead)" stroke="#6e4c08" stroke-width=".6"/><circle cx="256" cy="18" r="3.2" fill="url(#cfBead)" stroke="#6e4c08" stroke-width=".6"/><circle cx="272" cy="18" r="3.2" fill="url(#cfBead)" stroke="#6e4c08" stroke-width=".6"/><circle cx="288" cy="18" r="3.2" fill="url(#cfBead)" stroke="#6e4c08" stroke-width=".6"/><circle cx="304" cy="18" r="3.2" fill="url(#cfBead)" stroke="#6e4c08" stroke-width=".6"/><circle cx="320" cy="18" r="3.2" fill="url(#cfBead)" stroke="#6e4c08" stroke-width=".6"/><circle cx="336" cy="18" r="3.2" fill="url(#cfBead)" stroke="#6e4c08" stroke-width=".6"/><circle cx="112" cy="64" r="3.2" fill="url(#cfBead)" stroke="#6e4c08" stroke-width=".6"/><circle cx="128" cy="64" r="3.2" fill="url(#cfBead)" stroke="#6e4c08" stroke-width=".6"/><circle cx="144" cy="64" r="3.2" fill="url(#cfBead)" stroke="#6e4c08" stroke-width=".6"/><circle cx="160" cy="64" r="3.2" fill="url(#cfBead)" stroke="#6e4c08" stroke-width=".6"/><circle cx="176" cy="64" r="3.2" fill="url(#cfBead)" stroke="#6e4c08" stroke-width=".6"/><circle cx="192" cy="64" r="3.2" fill="url(#cfBead)" stroke="#6e4c08" stroke-width=".6"/><circle cx="208" cy="64" r="3.2" fill="url(#cfBead)" stroke="#6e4c08" stroke-width=".6"/><circle cx="224" cy="64" r="3.2" fill="url(#cfBead)" stroke="#6e4c08" stroke-width=".6"/><circle cx="240" cy="64" r="3.2" fill="url(#cfBead)" stroke="#6e4c08" stroke-width=".6"/><circle cx="256" cy="64" r="3.2" fill="url(#cfBead)" stroke="#6e4c08" stroke-width=".6"/><circle cx="272" cy="64" r="3.2" fill="url(#cfBead)" stroke="#6e4c08" stroke-width=".6"/><circle cx="288" cy="64" r="3.2" fill="url(#cfBead)" stroke="#6e4c08" stroke-width=".6"/><circle cx="304" cy="64" r="3.2" fill="url(#cfBead)" stroke="#6e4c08" stroke-width=".6"/><circle cx="320" cy="64" r="3.2" fill="url(#cfBead)" stroke="#6e4c08" stroke-width=".6"/><circle cx="336" cy="64" r="3.2" fill="url(#cfBead)" stroke="#6e4c08" stroke-width=".6"/><circle cx="112" cy="598" r="3.2" fill="url(#cfBead)" stroke="#6e4c08" stroke-width=".6"/><circle cx="128" cy="598" r="3.2" fill="url(#cfBead)" stroke="#6e4c08" stroke-width=".6"/><circle cx="144" cy="598" r="3.2" fill="url(#cfBead)" stroke="#6e4c08" stroke-width=".6"/><circle cx="160" cy="598" r="3.2" fill="url(#cfBead)" stroke="#6e4c08" stroke-width=".6"/><circle cx="176" cy="598" r="3.2" fill="url(#cfBead)" stroke="#6e4c08" stroke-width=".6"/><circle cx="192" cy="598" r="3.2" fill="url(#cfBead)" stroke="#6e4c08" stroke-width=".6"/><circle cx="208" cy="598" r="3.2" fill="url(#cfBead)" stroke="#6e4c08" stroke-width=".6"/><circle cx="224" cy="598" r="3.2" fill="url(#cfBead)" stroke="#6e4c08" stroke-width=".6"/><circle cx="240" cy="598" r="3.2" fill="url(#cfBead)" stroke="#6e4c08" stroke-width=".6"/><circle cx="256" cy="598" r="3.2" fill="url(#cfBead)" stroke="#6e4c08" stroke-width=".6"/><circle cx="272" cy="598" r="3.2" fill="url(#cfBead)" stroke="#6e4c08" stroke-width=".6"/><circle cx="288" cy="598" r="3.2" fill="url(#cfBead)" stroke="#6e4c08" stroke-width=".6"/><circle cx="304" cy="598" r="3.2" fill="url(#cfBead)" stroke="#6e4c08" stroke-width=".6"/><circle cx="320" cy="598" r="3.2" fill="url(#cfBead)" stroke="#6e4c08" stroke-width=".6"/><circle cx="336" cy="598" r="3.2" fill="url(#cfBead)" stroke="#6e4c08" stroke-width=".6"/></g><g class="a-capo_radiation"><rect x="320" y="584" width="5" height="9" rx="2" transform="skewX(-20)" fill="#1b1b1b" opacity=".85"/><rect x="330" y="584" width="5" height="9" rx="2" transform="skewX(-20)" fill="#1b1b1b" opacity=".85"/><rect x="340" y="584" width="5" height="9" rx="2" transform="skewX(-20)" fill="#1b1b1b" opacity=".85"/><rect x="350" y="584" width="5" height="9" rx="2" transform="skewX(-20)" fill="#1b1b1b" opacity=".85"/><rect x="360" y="584" width="5" height="9" rx="2" transform="skewX(-20)" fill="#1b1b1b" opacity=".85"/><rect x="370" y="584" width="5" height="9" rx="2" transform="skewX(-20)" fill="#1b1b1b" opacity=".85"/><rect x="380" y="584" width="5" height="9" rx="2" transform="skewX(-20)" fill="#1b1b1b" opacity=".85"/><rect x="390" y="584" width="5" height="9" rx="2" transform="skewX(-20)" fill="#1b1b1b" opacity=".85"/><rect x="400" y="584" width="5" height="9" rx="2" transform="skewX(-20)" fill="#1b1b1b" opacity=".85"/><rect x="410" y="584" width="5" height="9" rx="2" transform="skewX(-20)" fill="#1b1b1b" opacity=".85"/><rect x="420" y="584" width="5" height="9" rx="2" transform="skewX(-20)" fill="#1b1b1b" opacity=".85"/><rect x="430" y="584" width="5" height="9" rx="2" transform="skewX(-20)" fill="#1b1b1b" opacity=".85"/><rect x="440" y="584" width="5" height="9" rx="2" transform="skewX(-20)" fill="#1b1b1b" opacity=".85"/><rect x="450" y="584" width="5" height="9" rx="2" transform="skewX(-20)" fill="#1b1b1b" opacity=".85"/><rect x="460" y="584" width="5" height="9" rx="2" transform="skewX(-20)" fill="#1b1b1b" opacity=".85"/><rect x="470" y="584" width="5" height="9" rx="2" transform="skewX(-20)" fill="#1b1b1b" opacity=".85"/><rect x="480" y="584" width="5" height="9" rx="2" transform="skewX(-20)" fill="#1b1b1b" opacity=".85"/><rect x="490" y="584" width="5" height="9" rx="2" transform="skewX(-20)" fill="#1b1b1b" opacity=".85"/><rect x="500" y="584" width="5" height="9" rx="2" transform="skewX(-20)" fill="#1b1b1b" opacity=".85"/><rect x="510" y="584" width="5" height="9" rx="2" transform="skewX(-20)" fill="#1b1b1b" opacity=".85"/><rect x="520" y="584" width="5" height="9" rx="2" transform="skewX(-20)" fill="#1b1b1b" opacity=".85"/><rect x="530" y="584" width="5" height="9" rx="2" transform="skewX(-20)" fill="#1b1b1b" opacity=".85"/><rect x="540" y="584" width="5" height="9" rx="2" transform="skewX(-20)" fill="#1b1b1b" opacity=".85"/><rect x="550" y="584" width="5" height="9" rx="2" transform="skewX(-20)" fill="#1b1b1b" opacity=".85"/><circle cx="176" cy="40" r="10" fill="url(#cfRad)" stroke="#1b1b1b" stroke-width="1.2"/><path d="M177.4,37.6 L180.2,32.6 A8.5,8.5 0 0 0 171.8,32.6 L174.6,37.6 A2.8000000000000003,2.8000000000000003 0 0 1 177.4,37.6 Z" fill="#1b1b1b"/><path d="M173.2,40.0 L167.5,40.0 A8.5,8.5 0 0 0 171.8,47.4 L174.6,42.4 A2.8000000000000003,2.8000000000000003 0 0 1 173.2,40.0 Z" fill="#1b1b1b"/><path d="M177.4,42.4 L180.2,47.4 A8.5,8.5 0 0 0 184.5,40.0 L178.8,40.0 A2.8000000000000003,2.8000000000000003 0 0 1 177.4,42.4 Z" fill="#1b1b1b"/><circle cx="176" cy="40" r="1.8" fill="#1b1b1b"/><circle cx="288" cy="40" r="10" fill="url(#cfRad)" stroke="#1b1b1b" stroke-width="1.2"/><path d="M289.4,37.6 L292.2,32.6 A8.5,8.5 0 0 0 283.8,32.6 L286.6,37.6 A2.8000000000000003,2.8000000000000003 0 0 1 289.4,37.6 Z" fill="#1b1b1b"/><path d="M285.2,40.0 L279.5,40.0 A8.5,8.5 0 0 0 283.8,47.4 L286.6,42.4 A2.8000000000000003,2.8000000000000003 0 0 1 285.2,40.0 Z" fill="#1b1b1b"/><path d="M289.4,42.4 L292.2,47.4 A8.5,8.5 0 0 0 296.5,40.0 L290.8,40.0 A2.8000000000000003,2.8000000000000003 0 0 1 289.4,42.4 Z" fill="#1b1b1b"/><circle cx="288" cy="40" r="1.8" fill="#1b1b1b"/><g class="ctw"><circle cx="128" cy="42" r="4" fill="url(#cfRad)" stroke="#3a6410" stroke-width=".6"/><circle cx="126.8" cy="40.7" r="1.2" fill="#ffffff" opacity=".85"/></g><g class="ctw"><circle cx="330" cy="42" r="4" fill="url(#cfRad)" stroke="#3a6410" stroke-width=".6"/><circle cx="328.8" cy="40.7" r="1.2" fill="#ffffff" opacity=".85"/></g><g class="ctw"><circle cx="144" cy="634" r="4" fill="url(#cfRad)" stroke="#3a6410" stroke-width=".6"/><circle cx="142.8" cy="632.7" r="1.2" fill="#ffffff" opacity=".85"/></g><g class="ctw"><circle cx="204" cy="650" r="4" fill="url(#cfRad)" stroke="#3a6410" stroke-width=".6"/><circle cx="202.8" cy="648.7" r="1.2" fill="#ffffff" opacity=".85"/></g><g class="ctw"><circle cx="272" cy="654" r="4" fill="url(#cfRad)" stroke="#3a6410" stroke-width=".6"/><circle cx="270.8" cy="652.7" r="1.2" fill="#ffffff" opacity=".85"/></g><g class="ctw"><circle cx="322" cy="640" r="4" fill="url(#cfRad)" stroke="#3a6410" stroke-width=".6"/><circle cx="320.8" cy="638.7" r="1.2" fill="#ffffff" opacity=".85"/></g></g><g class="a-capo_demonic"><g class="chn"><path d="M194,56 C192,48 188,42 180,34 C186,44 182,52 184,58 Z" fill="url(#cfHorn)" stroke="#3a0a0a" stroke-width="1.2" stroke-linejoin="round"/><path d="M190,52 C188,46 186,43 183,39" stroke="#fff3c0" stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".8"/></g><g class="chn"><path d="M258,56 C260,48 264,42 272,34 C266,44 270,52 268,58 Z" fill="url(#cfHorn)" stroke="#3a0a0a" stroke-width="1.2" stroke-linejoin="round"/><path d="M262,52 C264,46 266,43 269,39" stroke="#fff3c0" stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".8"/></g><g class="cfl"><path d="M128,36 C132,42 135,46 135,51 C135,55 132,58 128,58 C124,58 121,55 121,51 C121,47 125,44 128,36 Z" fill="url(#cfFl)" stroke="#3a0a5a" stroke-width="1"/><circle cx="126" cy="51" r="1.1" fill="#2a0a3a"/><circle cx="130" cy="51" r="1.1" fill="#2a0a3a"/><path d="M126.4,54 Q128,55.4 129.6,54" stroke="#2a0a3a" stroke-width=".8" fill="none" stroke-linecap="round"/></g><g class="cfl"><path d="M328,36 C332,42 335,46 335,51 C335,55 332,58 328,58 C324,58 321,55 321,51 C321,47 325,44 328,36 Z" fill="url(#cfFl)" stroke="#3a0a5a" stroke-width="1"/><circle cx="326" cy="51" r="1.1" fill="#2a0a3a"/><circle cx="330" cy="51" r="1.1" fill="#2a0a3a"/><path d="M326.4,54 Q328,55.4 329.6,54" stroke="#2a0a3a" stroke-width=".8" fill="none" stroke-linecap="round"/></g><g class="cfl"><path d="M152,620 C156,626 159,630 159,635 C159,639 156,642 152,642 C148,642 145,639 145,635 C145,631 149,628 152,620 Z" fill="url(#cfFl)" stroke="#3a0a5a" stroke-width="1"/><circle cx="150" cy="635" r="1.1" fill="#2a0a3a"/><circle cx="154" cy="635" r="1.1" fill="#2a0a3a"/><path d="M150.4,638 Q152,639.4 153.6,638" stroke="#2a0a3a" stroke-width=".8" fill="none" stroke-linecap="round"/></g><g class="cfl"><path d="M224,634 C228,640 231,644 231,649 C231,653 228,656 224,656 C220,656 217,653 217,649 C217,645 221,642 224,634 Z" fill="url(#cfFl)" stroke="#3a0a5a" stroke-width="1"/><circle cx="222" cy="649" r="1.1" fill="#2a0a3a"/><circle cx="226" cy="649" r="1.1" fill="#2a0a3a"/><path d="M222.4,652 Q224,653.4 225.6,652" stroke="#2a0a3a" stroke-width=".8" fill="none" stroke-linecap="round"/></g><g class="cfl"><path d="M302,620 C306,626 309,630 309,635 C309,639 306,642 302,642 C298,642 295,639 295,635 C295,631 299,628 302,620 Z" fill="url(#cfFl)" stroke="#3a0a5a" stroke-width="1"/><circle cx="300" cy="635" r="1.1" fill="#2a0a3a"/><circle cx="304" cy="635" r="1.1" fill="#2a0a3a"/><path d="M300.4,638 Q302,639.4 303.6,638" stroke="#2a0a3a" stroke-width=".8" fill="none" stroke-linecap="round"/></g></g></g>
+      </g>
+      </g>
+      <g class="fx-slime">
+      <g class="fxtop">
+        <path d="M100,8 l8,6 M108,8 l-8,6" stroke="#c9ff9a" stroke-width="2" stroke-linecap="round" opacity=".75"/>
+        <path d="M100,21 l8,6 M108,21 l-8,6" stroke="#c9ff9a" stroke-width="2" stroke-linecap="round" opacity=".75"/>
+        <path d="M100,34 l8,6 M108,34 l-8,6" stroke="#c9ff9a" stroke-width="2" stroke-linecap="round" opacity=".75"/>
+        <path d="M100,47 l8,6 M108,47 l-8,6" stroke="#c9ff9a" stroke-width="2" stroke-linecap="round" opacity=".75"/>
+        <path d="M100,60 l8,6 M108,60 l-8,6" stroke="#c9ff9a" stroke-width="2" stroke-linecap="round" opacity=".75"/>
+        <path d="M344,8 l8,6 M352,8 l-8,6" stroke="#c9ff9a" stroke-width="2" stroke-linecap="round" opacity=".75"/>
+        <path d="M344,21 l8,6 M352,21 l-8,6" stroke="#c9ff9a" stroke-width="2" stroke-linecap="round" opacity=".75"/>
+        <path d="M344,34 l8,6 M352,34 l-8,6" stroke="#c9ff9a" stroke-width="2" stroke-linecap="round" opacity=".75"/>
+        <path d="M344,47 l8,6 M352,47 l-8,6" stroke="#c9ff9a" stroke-width="2" stroke-linecap="round" opacity=".75"/>
+        <path d="M344,60 l8,6 M352,60 l-8,6" stroke="#c9ff9a" stroke-width="2" stroke-linecap="round" opacity=".75"/>
+        <path d="M300,10 l10,14 l-8,10 l12,12" fill="none" stroke="#050805" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/>
+        <path d="M300,10 l10,14 l-8,10 l12,12" fill="none" stroke="#7CFF3A" stroke-width=".8" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+      </g>
+      <g class="fxbot">
+        <path fill="url(#cxZbSlime)" d="M110,582 H342 Q348,582 348,588 Q348,594 342,594 H110 Q104,594 104,588 Q104,582 110,582 Z"/>
+        <path class="dr" fill="url(#cxZbSlime)" d="M113.5,590.0 L113.5,603.5 A4.5,4.5 0 0 0 122.5,603.5 L122.5,590.0 Z"/>
+        <ellipse class="sh" fill="rgba(230,255,200,.55)" cx="116.4" cy="602.6" rx="1.3" ry="2.2"/>
+        <path class="dr" fill="url(#cxZbSlime)" d="M133.0,590.0 L133.0,625.0 A7.0,7.0 0 0 0 147.0,625.0 L147.0,590.0 Z"/>
+        <ellipse class="sh" fill="rgba(230,255,200,.55)" cx="137.6" cy="623.6" rx="2.0" ry="3.5"/>
+        <path class="dr" fill="url(#cxZbSlime)" d="M166.0,590.0 L166.0,610.0 A4.0,4.0 0 0 0 174.0,610.0 L174.0,590.0 Z"/>
+        <ellipse class="sh" fill="rgba(230,255,200,.55)" cx="168.6" cy="609.2" rx="1.1" ry="2.0"/>
+        <path class="dr" fill="url(#cxZbSlime)" d="M192.0,590.0 L192.0,618.0 A6.0,6.0 0 0 0 204.0,618.0 L204.0,590.0 Z"/>
+        <ellipse class="sh" fill="rgba(230,255,200,.55)" cx="195.9" cy="616.8" rx="1.7" ry="3.0"/>
+        <path class="dr" fill="url(#cxZbSlime)" d="M225.5,590.0 L225.5,633.5 A8.5,8.5 0 0 0 242.5,633.5 L242.5,590.0 Z"/>
+        <ellipse class="sh" fill="rgba(230,255,200,.55)" cx="231.0" cy="631.8" rx="2.4" ry="4.2"/>
+        <path class="dr" fill="url(#cxZbSlime)" d="M263.5,590.0 L263.5,607.5 A4.5,4.5 0 0 0 272.5,607.5 L272.5,590.0 Z"/>
+        <ellipse class="sh" fill="rgba(230,255,200,.55)" cx="266.4" cy="606.6" rx="1.3" ry="2.2"/>
+        <path class="dr" fill="url(#cxZbSlime)" d="M291.5,590.0 L291.5,621.5 A6.5,6.5 0 0 0 304.5,621.5 L304.5,590.0 Z"/>
+        <ellipse class="sh" fill="rgba(230,255,200,.55)" cx="295.7" cy="620.2" rx="1.8" ry="3.2"/>
+        <path class="dr" fill="url(#cxZbSlime)" d="M323.0,590.0 L323.0,611.0 A5.0,5.0 0 0 0 333.0,611.0 L333.0,590.0 Z"/>
+        <ellipse class="sh" fill="rgba(230,255,200,.55)" cx="326.2" cy="610.0" rx="1.4" ry="2.5"/>
+        <circle class="bub" cx="150" cy="634" r="4" fill="#7CFF3A" opacity=".7"/>
+        <circle class="bub" cx="286" cy="644" r="3" fill="#b6ff5c" opacity=".7"/>
+        <circle class="bub" cx="252" cy="652" r="2" fill="#b6ff5c" opacity=".6"/>
+        <path d="M96,606 l14,10 l-4,12 l12,9 M356,604 l-12,12 l6,10 l-10,12" fill="none" stroke="#050805" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/>
+        <path d="M96,606 l14,10 l-4,12 l12,9 M356,604 l-12,12 l6,10 l-10,12" fill="none" stroke="#7CFF3A" stroke-width=".8" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+        <circle class="bub b2" cx="200" cy="626" r="2.6" fill="#b6ff5c" opacity=".7"/>
+        <circle class="bub b3" cx="314" cy="618" r="3.2" fill="#7CFF3A" opacity=".65"/>
+        <!-- GOO MOCK 2 (preview only): more green ZMB3YS goo on the watch face, same colours -->
+        <path class="gx gxd1" fill="url(#cxZbSlime)" d="M152,590 L152,606 A4.5,4.5 0 0 0 161,606 L161,590 Z"/>
+        <circle class="gxdrop gxd1" cx="156.5" cy="619.2" r="3.6" fill="url(#cxZbSlime)"/>
+        <path class="gx gxd2" fill="url(#cxZbSlime)" d="M178,590 L178,603 A4.5,4.5 0 0 0 187,603 L187,590 Z"/>
+        <circle class="gxdrop gxd2" cx="182.5" cy="614.4" r="3.6" fill="url(#cxZbSlime)"/>
+        <path class="gx gxd3" fill="url(#cxZbSlime)" d="M209,590 L209,612 A5.5,5.5 0 0 0 220,612 L220,590 Z"/>
+        <circle class="gxdrop gxd3" cx="214.5" cy="629.6" r="4.4" fill="url(#cxZbSlime)"/>
+        <path class="gx gxd4" fill="url(#cxZbSlime)" d="M248,590 L248,608 A5.0,5.0 0 0 0 258,608 L258,590 Z"/>
+        <circle class="gxdrop gxd4" cx="253.0" cy="622.8" r="4.0" fill="url(#cxZbSlime)"/>
+        <path class="gx gxd5" fill="url(#cxZbSlime)" d="M310,590 L310,605 A4.5,4.5 0 0 0 319,605 L319,590 Z"/>
+        <circle class="gxdrop gxd5" cx="314.5" cy="617.6" r="3.6" fill="url(#cxZbSlime)"/>
+      </g>
+      </g>
+    </svg>
+  </div>
+  <!-- Credit fix (Nov 1): the one credit sits centred directly under the watch / phone, outside the scaled stage -->
+  <a class="wm wmlink wmunder" id="gameWm" href="https://x.com/BluP3ts" target="_blank" rel="noopener noreferrer" aria-label="Made by Azgog (@azgog): Connect with BLUP3TS on X">Made by Azgog (@azgog)</a>
+  </div>
+
+  <div class="sidecol">
+  <nav class="tabs" id="tabs" aria-label="Watch screens">
+    <button id="homeBtn" class="hometab"><span>🏠</span>Home</button>
+    <button data-go="stats"><span>📊</span>Stats</button>
+    <button data-go="pets"><span>🐵</span>Pets</button>
+    <button data-go="balance"><span><img class="blu" src="assets/banana.png" alt="Blunana" role="img" aria-label="Blunana" draggable="false"></span>Balance</button>
+  </nav>
+
+  <div class="controls">
+    <button id="hungryBtn">😋 Make hungry</button>
+    <button id="resetBtn">↺ Reset progress</button>
+  </div>
+  </div>
+
+</main>
+</div>
+
+<p class="betaline">Beta. Pretend mode uses play money. In Wallet mode, choose BLUTEST or real $BLUNANA.</p>
+<footer class="foot">
+  <nav class="socials" aria-label="BLUP3TS socials">
+    <a class="soc" href="https://x.com/BluP3ts" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.9-6.4L6.3 22H3.2l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z"/></svg>@BluP3ts</a>
+    <a class="soc" href="https://discord.gg/QM4ztAPSgf" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.6 19.6 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1A19.8 19.8 0 0 0 6.1 21l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.6ZM8.3 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm7.4 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>Discord</a>
+  </nav>
+  <div class="muted">BLUP3TS by MNK3YLabs · Just a game: Pretend mode uses no real tokens.</div>
+</footer>
+
+<script src="config.js?v=h20261119g"></script>
+<script src="faces_mock.js?v=h20261119g"></script><!-- FACES (preview only) -->
+<script src="lb_face.js?v=h20261119g"></script><!-- LB REWARDS (preview only) -->
+<script src="data.js?v=h20261119g"></script>
+<script src="starters.js?v=h20261119g"></script>
+<script src="art.js?v=h20261119g"></script>
+<script src="filter.js?v=h20261119g"></script>
+<script src="rarity.js?v=h20261119g"></script>
+<script src="tiers.js?v=h20261119g"></script>
+<script src="jam_synth.js?v=h20261119g"></script>
+<script src="eat.js?v=h20261119g"></script>
+<script src="app.js?v=h20261119g"></script>
+<script src="netstat.js?v=h20261119g"></script><!-- LTE / Wi-Fi next to the clock -->
+<script src="faq.js?v=h20261119g"></script>
+<script src="home.js?v=h20261119g"></script>
+<script src="fullscreen.js?v=h20261119g"></script>
+<script src="vendor/blup3ts-sol.js?v=h20261119g"></script>
+<script src="boost.js?v=h20261119g"></script>
+<script src="wallet.js?v=h20261119g"></script>
+<script src="face_unlocks.js?v=h20261119g"></script><!-- FACE UNLOCKS (preview only) -->
+<script src="empire_store.js?v=h20261119g"></script><!-- $EMPIRE feeds + Store + free unlock SOL fee (flags) -->
+<script src="lb_auth.js?v=h20261119g"></script><!-- RANKS SECURITY: wallet proof + feed receipts -->
+<script src="lb_rewards.js?v=h20261119g"></script><!-- LB REWARDS (preview only) -->
+<script src="leaderboard.js?v=h20261119g"></script>
+<script src="discord.js?v=h20261119g"></script>
+<script src="live.js?v=h20261119g"></script>
+<script src="duo_open.js?v=h20261119g"></script><!-- Duo opening (Watch to Duo) -->
+<script src="extras.js?v=h20261119g"></script><!-- beats, care streak, diary, combo, Songbook, band, Community Jam, Duo band jam -->
+<script src="traits.js?v=h20261119g"></script><!-- Trait reactions + trait charms -->
+</body>
+</html>
